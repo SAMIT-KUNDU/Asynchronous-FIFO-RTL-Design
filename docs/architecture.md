@@ -52,3 +52,26 @@ The read operation retrieves data from the FIFO memory when a read request is ac
 - **Pointer Update:** The binary read pointer increments only after an accepted read, and its Gray-code equivalent is generated.
 - **Memory Access:** The read pointer provides the memory address. The FIFO memory uses asynchronous read logic to provide `rd_data`.
 - **Pointer Synchronization:** The write Gray pointer is passed through a two-stage synchronizer into the read clock domain for empty detection.
+
+
+
+
+
+
+---
+
+## 4. Clock Domain Crossing (CDC)
+
+An asynchronous FIFO uses independent write and read clocks. To safely transfer pointer information between these clock domains, Gray-coded pointers are passed through two-stage synchronizers.
+
+![Clock Domain Crossing Architecture](./images/04_clock_domain_crossing.png)
+
+### CDC Overview
+
+- **Read-to-Write Synchronization:** The read Gray pointer (`rgray`) is synchronized into the write clock domain, producing `rq2_rgray`.
+- **Write-to-Read Synchronization:** The write Gray pointer (`wgray`) is synchronized into the read clock domain, producing `wq2_wgray`.
+- **Two-Stage Synchronizers:** Each pointer passes through two flip-flop stages clocked by the destination clock.
+- **Gray-Code Transfer:** Gray coding ensures that only one bit changes between consecutive pointer values, reducing the risk of incoherent multi-bit sampling.
+- **Flag Generation:** The synchronized pointers are used for Full and Empty detection in their respective clock domains.
+
+The two-stage synchronizers reduce the probability of metastability propagation; they do not eliminate metastability completely.
