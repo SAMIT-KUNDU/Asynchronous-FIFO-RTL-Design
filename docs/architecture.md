@@ -15,3 +15,21 @@ The following block diagram illustrates the overall architecture of the asynchro
 - **Full and Empty Detection:** Generates status flags based on comparisons between local and synchronized remote pointers.
 
 The write and read operations are controlled independently by `wr_clk` and `rd_clk`, respectively.
+
+
+---
+
+## 2. Write Operation
+
+The write operation stores incoming data in the FIFO memory when a write request is accepted and the FIFO is not full.
+
+![Write Operation Architecture](./images/02_write_operation.png)
+
+### Write Operation Overview
+
+- **Write Request:** The write operation is initiated when `wr_en` is asserted.
+- **Full Check:** The `wfull` flag prevents writing when the FIFO is full.
+- **Write Enable:** An accepted write is represented by `write_en = wr_en && !wfull`.
+- **Pointer Update:** The binary write pointer increments after an accepted write, and its Gray-code equivalent is generated.
+- **Memory Write:** The write address, input data, and write enable are supplied to the FIFO memory.
+- **Pointer Synchronization:** The read Gray pointer is passed through a two-stage synchronizer into the write clock domain for full detection.
