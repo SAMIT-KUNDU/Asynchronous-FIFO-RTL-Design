@@ -57,3 +57,7 @@ module tb_fifo_memory;
 
         #10;
         $finish;
+
+    end
+
+endmodule
