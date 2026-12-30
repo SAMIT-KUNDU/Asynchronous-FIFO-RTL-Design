@@ -75,3 +75,16 @@ An asynchronous FIFO uses independent write and read clocks. To safely transfer 
 - **Flag Generation:** The synchronized pointers are used for Full and Empty detection in their respective clock domains.
 
 The two-stage synchronizers reduce the probability of metastability propagation; they do not eliminate metastability completely.
+
+
+
+
+---
+
+
+## 6. Final Integrated Architecture
+
+
+
+
+![Final Integrated FIFO Architecture](images/06_final_integrated_architecture.png)
