@@ -28,6 +28,7 @@ RTL simulation, functional verification, and synthesis were performed using Xili
 ## 3. Architecture and RTL Implementation
 
 The FIFO consists of two independent control domains connected through a shared memory array.
+For detailed block diagrams and operation-level explanations, see the [FIFO Architecture Documentation](docs/architecture.md).
 
 ### RTL Modules
 
