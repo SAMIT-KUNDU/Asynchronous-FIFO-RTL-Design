@@ -130,7 +130,7 @@ RTL synthesis was performed using Xilinx Vivado for the selected FPGA target.
 
 The synthesis report indicates a compact implementation with low reported logic and register utilization for the selected FPGA device.
 
-## 7. Repository Structure
+
 
 
 ## 7. Repository Structure
