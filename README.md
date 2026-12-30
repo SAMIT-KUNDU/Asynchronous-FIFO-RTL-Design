@@ -132,6 +132,9 @@ The synthesis report indicates a compact implementation with low reported logic 
 
 ## 7. Repository Structure
 
+
+## 7. Repository Structure
+
 ```text
 Asynchronous-FIFO-RTL-Design/
 │
@@ -157,6 +160,9 @@ Asynchronous-FIFO-RTL-Design/
 │   └── tb_synchronizer.v
 │
 ├── docs/
+│   ├── architecture.md
+│   └── images/
+│       └── *.png
 │
 ├── results/
 │   ├── simulation/
@@ -164,6 +170,8 @@ Asynchronous-FIFO-RTL-Design/
 │
 └── LICENSE
 ```
+
+
 
 ## 8. Tools and Technologies
 
