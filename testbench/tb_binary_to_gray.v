@@ -29,3 +29,7 @@ module tb_binary_to_gray;
         end
 
         $finish;
+
+    end
+
+endmodule
