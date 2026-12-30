@@ -1,5 +1,3 @@
-`timescale 1ns / 1ps
-
 module tb_fifo_back_to_back;
 
     reg wr_clk, rd_clk;
@@ -66,3 +64,9 @@ module tb_fifo_back_to_back;
         repeat (8) @(negedge rd_clk);
 
         rd_en = 0;
+        
+        #30;
+        $finish;
+    end
+
+endmodule
