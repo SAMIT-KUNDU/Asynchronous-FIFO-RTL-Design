@@ -6,7 +6,7 @@
 
 ## Simulation Waveform
 
-![FIFO Memory Simulation](../images/fifo_memory.png)
+![FIFO Memory Simulation](https://github.com/SAMIT-KUNDU/Asynchronous-FIFO-RTL-Design/blob/main/results/images/fifo_memory.png)
 
 ## Key Waveform Observations
 
