@@ -33,19 +33,6 @@ The read operation retrieves data from the FIFO memory when a read request is ac
 
 ![Read Operation Architecture](./images/03_read_operation.png)
 
-### Read Operation Overview
-
-- **Read Request:** A read operation is requested when `rd_en` is asserted.
-- **Empty Check:** The `rempty` flag prevents read operations when the FIFO is empty.
-- **Accepted Read:** A read is accepted when `rd_en && !rempty` is true.
-- **Pointer Update:** The binary read pointer increments only after an accepted read, and its Gray-code equivalent is generated.
-- **Memory Access:** The read pointer provides the memory address. The FIFO memory uses asynchronous read logic to provide `rd_data`.
-- **Pointer Synchronization:** The write Gray pointer is passed through a two-stage synchronizer into the read clock domain for empty detection.
-
-
-
-
-
 
 ---
 
