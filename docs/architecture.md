@@ -25,17 +25,6 @@ The write operation stores incoming data in the FIFO memory when a write request
 
 ![Write Operation Architecture](./images/02_write_operation.png)
 
-### Write Operation Overview
-
-- **Write Request:** The write operation is initiated when `wr_en` is asserted.
-- **Full Check:** The `wfull` flag prevents writing when the FIFO is full.
-- **Write Enable:** An accepted write is represented by `write_en = wr_en && !wfull`.
-- **Pointer Update:** The binary write pointer increments after an accepted write, and its Gray-code equivalent is generated.
-- **Memory Write:** The write address, input data, and write enable are supplied to the FIFO memory.
-- **Pointer Synchronization:** The read Gray pointer is passed through a two-stage synchronizer into the write clock domain for full detection.
-
-
-
 ---
 
 ## 3. Read Operation
