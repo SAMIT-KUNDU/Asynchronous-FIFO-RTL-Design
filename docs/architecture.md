@@ -44,10 +44,15 @@ An asynchronous FIFO uses independent write and read clocks. To safely transfer 
 
 ---
 
+## 5. Full and Empty Detection
+
+The asynchronous FIFO uses Gray-code pointer comparisons to determine whether the FIFO is full or empty. Both status flags are generated independently in their respective clock domains using synchronized remote pointers.
+
+![Full and Empty Detection](images/05_full_empty_detection.png)
+
+---
 
 ## 6. Final Integrated Architecture
-
-
 
 
 ![Final Integrated FIFO Architecture](images/06_final_integrated_architecture.png)
